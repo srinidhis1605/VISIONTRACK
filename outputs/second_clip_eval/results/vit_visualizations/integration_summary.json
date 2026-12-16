@@ -1,0 +1,47 @@
+[
+  {
+    "track_id": 117,
+    "frame_index": 246,
+    "tracker_class": "motorcycle",
+    "crop_path": "outputs\\second_clip_eval\\results\\vehicle_crops\\track_117_frame_246.jpg",
+    "crop_size_wh": [
+      351,
+      402
+    ],
+    "vit_label": "motor scooter, scooter",
+    "vit_confidence": 0.397111,
+    "prediction_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_117_frame_246_prediction.json",
+    "heatmap_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_117_frame_246_attention_map.png",
+    "overlay_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_117_frame_246_overlay.png"
+  },
+  {
+    "track_id": 114,
+    "frame_index": 235,
+    "tracker_class": "motorcycle",
+    "crop_path": "outputs\\second_clip_eval\\results\\vehicle_crops\\track_114_frame_235.jpg",
+    "crop_size_wh": [
+      309,
+      368
+    ],
+    "vit_label": "motor scooter, scooter",
+    "vit_confidence": 0.862533,
+    "prediction_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_114_frame_235_prediction.json",
+    "heatmap_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_114_frame_235_attention_map.png",
+    "overlay_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_114_frame_235_overlay.png"
+  },
+  {
+    "track_id": 150,
+    "frame_index": 297,
+    "tracker_class": "motorcycle",
+    "crop_path": "outputs\\second_clip_eval\\results\\vehicle_crops\\track_150_frame_297.jpg",
+    "crop_size_wh": [
+      255,
+      391
+    ],
+    "vit_label": "motor scooter, scooter",
+    "vit_confidence": 0.899375,
+    "prediction_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_150_frame_297_prediction.json",
+    "heatmap_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_150_frame_297_attention_map.png",
+    "overlay_path": "outputs\\second_clip_eval\\results\\vit_visualizations\\track_150_frame_297_overlay.png"
+  }
+]

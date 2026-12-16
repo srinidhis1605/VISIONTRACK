@@ -1,0 +1,58 @@
+{
+  "model_id": "google/vit-base-patch16-224",
+  "predicted_id": 670,
+  "predicted_label": "motor scooter, scooter",
+  "confidence": 0.899375,
+  "top_k": [
+    {
+      "class_id": 670,
+      "label": "motor scooter, scooter",
+      "score": 0.899375
+    },
+    {
+      "class_id": 665,
+      "label": "moped",
+      "score": 0.089992
+    },
+    {
+      "class_id": 518,
+      "label": "crash helmet",
+      "score": 0.003636
+    },
+    {
+      "class_id": 678,
+      "label": "neck brace",
+      "score": 0.000429
+    },
+    {
+      "class_id": 802,
+      "label": "snowmobile",
+      "score": 0.00022
+    }
+  ],
+  "num_layers": 12,
+  "num_heads": 12,
+  "num_tokens": 197,
+  "attention_tensor_shape": [
+    1,
+    12,
+    197,
+    197
+  ],
+  "patch_grid_shape": [
+    14,
+    14
+  ],
+  "original_image_wh": [
+    255,
+    391
+  ],
+  "overlay_alpha": 0.45,
+  "note": "Attention rollout visualizes CLS-to-patch attention flow inside the ViT classifier; it is not causal proof of feature importance or YOLO detector localization.",
+  "source_video": "outputs\\second_clip_eval\\clip2_720p_10fps.mp4",
+  "track_id": 150,
+  "frame_index": 297,
+  "tracker_class": "motorcycle",
+  "crop_path": "outputs\\second_clip_eval\\results\\vehicle_crops\\track_150_frame_297.jpg",
+  "explanation_scope": "ViT attention rollout explains the ViT classifier's processing of this crop, not the YOLO detector's original detection decision."
+}

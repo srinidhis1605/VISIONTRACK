@@ -1,0 +1,19 @@
+VisionTrack Module 1 Benchmark Report
+====================================
+Input video: outputs\second_clip_eval\clip2_720p_10fps.mp4
+Source dimensions/FPS: 1280x720 @ 10.000 FPS (reported total frames: 455)
+Output video: outputs\second_clip_eval\results\tracked_video.mp4 (1280x720 @ 10.0 FPS)
+Detector: yolo26n.pt (conf=0.18, imgsz=960, full_frame+2x2_tiling=True)
+Processed frames: 455
+Elapsed wall-clock time: 594.85 s
+Measured throughput: 0.765 FPS
+Timing scope: includes video frame decode, full-frame + 2x2 overlapping tile YOLO26n predict() calls, cross-tile NMS, custom Kalman/Hungarian tracking + moving-only filtering, annotation drawing, and MP4 encoding. 1 dummy frame warm-up performed prior to timer start.
+Confirmed moving track IDs (201): [1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 37, 39, 40, 41, 42, 43, 44, 46, 47, 48, 50, 51, 52, 53, 54, 55, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 80, 82, 83, 85, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 100, 101, 102, 103, 104, 105, 107, 108, 109, 110, 111, 112, 113, 114, 117, 118, 119, 120, 121, 123, 126, 127, 128, 129, 130, 131, 132, 133, 138, 139, 140, 141, 143, 146, 148, 149, 150, 151, 153, 154, 156, 157, 158, 159, 160, 161, 163, 164, 166, 168, 169, 170, 173, 174, 175, 176, 177, 179, 180, 181, 183, 184, 185, 188, 189, 190, 192, 193, 194, 195, 198, 199, 200, 201, 203, 204, 205, 206, 209, 210, 211, 212, 213, 214, 215, 217, 218, 219, 220, 221, 224, 225, 228, 230, 231, 234, 235, 236, 238, 239, 240, 242, 244, 245, 246, 247, 249, 250, 251, 252, 253, 254, 256, 257, 258, 259, 260, 261, 262, 263]
+Suppressed stationary candidate IDs (2): [142, 172]
+
+Hardware & Environment:
+  OS: Windows 10 (10.0.19045)
+  CPU: Intel64 Family 6 Model 142 Stepping 9, GenuineIntel (2 cores / 4 threads)
+  RAM: 15.86 GB
+  GPU: None (CPU-only execution)
+  Python: 3.13.5 | PyTorch: 2.15.0+cpu | Ultralytics: 8.4.240 | OpenCV: 5.1.0
