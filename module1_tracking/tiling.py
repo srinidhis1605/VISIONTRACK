@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 from module1_tracking.detector import TwoWheelerDetector
-from module1_tracking.geometry import Detection, class_aware_nms
+from module1_tracking.geometry import Detection, merge_tile_detections
 
 
 @dataclass(frozen=True)
@@ -127,7 +127,12 @@ def detect_with_tiling(
                 )
             )
 
-    return class_aware_nms(all_detections, iou_threshold=merge_iou_threshold)
+    return merge_tile_detections(
+        all_detections,
+        iou_threshold=merge_iou_threshold,
+        class_agnostic=True,
+        containment_threshold=0.75,
+    )
 
 
 def draw_detections_debug(
