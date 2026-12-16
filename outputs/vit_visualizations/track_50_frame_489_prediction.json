@@ -1,0 +1,58 @@
+{
+  "model_id": "google/vit-base-patch16-224",
+  "predicted_id": 444,
+  "predicted_label": "bicycle-built-for-two, tandem bicycle, tandem",
+  "confidence": 0.403275,
+  "top_k": [
+    {
+      "class_id": 444,
+      "label": "bicycle-built-for-two, tandem bicycle, tandem",
+      "score": 0.403275
+    },
+    {
+      "class_id": 665,
+      "label": "moped",
+      "score": 0.321037
+    },
+    {
+      "class_id": 870,
+      "label": "tricycle, trike, velocipede",
+      "score": 0.096502
+    },
+    {
+      "class_id": 880,
+      "label": "unicycle, monocycle",
+      "score": 0.091682
+    },
+    {
+      "class_id": 671,
+      "label": "mountain bike, all-terrain bike, off-roader",
+      "score": 0.027195
+    }
+  ],
+  "num_layers": 12,
+  "num_heads": 12,
+  "num_tokens": 197,
+  "attention_tensor_shape": [
+    1,
+    12,
+    197,
+    197
+  ],
+  "patch_grid_shape": [
+    14,
+    14
+  ],
+  "original_image_wh": [
+    103,
+    81
+  ],
+  "overlay_alpha": 0.45,
+  "note": "Attention rollout visualizes CLS-to-patch attention flow inside the ViT classifier; it is not causal proof of feature importance or YOLO detector localization.",
+  "source_video": "data\\traffic_720p_10fps.mp4",
+  "track_id": 50,
+  "frame_index": 489,
+  "tracker_class": "bicycle",
+  "crop_path": "outputs\\vehicle_crops\\track_50_frame_489.jpg",
+  "explanation_scope": "ViT attention rollout explains the ViT classifier's processing of this crop, not the YOLO detector's original detection decision."
+}

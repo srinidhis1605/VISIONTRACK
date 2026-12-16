@@ -1,0 +1,47 @@
+[
+  {
+    "track_id": 34,
+    "frame_index": 258,
+    "tracker_class": "motorcycle",
+    "crop_path": "outputs\\vehicle_crops\\track_34_frame_258.jpg",
+    "crop_size_wh": [
+      95,
+      103
+    ],
+    "vit_label": "moped",
+    "vit_confidence": 0.424856,
+    "prediction_path": "outputs\\vit_visualizations\\track_34_frame_258_prediction.json",
+    "heatmap_path": "outputs\\vit_visualizations\\track_34_frame_258_attention_map.png",
+    "overlay_path": "outputs\\vit_visualizations\\track_34_frame_258_overlay.png"
+  },
+  {
+    "track_id": 50,
+    "frame_index": 489,
+    "tracker_class": "bicycle",
+    "crop_path": "outputs\\vehicle_crops\\track_50_frame_489.jpg",
+    "crop_size_wh": [
+      103,
+      81
+    ],
+    "vit_label": "bicycle-built-for-two, tandem bicycle, tandem",
+    "vit_confidence": 0.403275,
+    "prediction_path": "outputs\\vit_visualizations\\track_50_frame_489_prediction.json",
+    "heatmap_path": "outputs\\vit_visualizations\\track_50_frame_489_attention_map.png",
+    "overlay_path": "outputs\\vit_visualizations\\track_50_frame_489_overlay.png"
+  },
+  {
+    "track_id": 2,
+    "frame_index": 4,
+    "tracker_class": "motorcycle",
+    "crop_path": "outputs\\vehicle_crops\\track_2_frame_4.jpg",
+    "crop_size_wh": [
+      110,
+      87
+    ],
+    "vit_label": "bicycle-built-for-two, tandem bicycle, tandem",
+    "vit_confidence": 0.480208,
+    "prediction_path": "outputs\\vit_visualizations\\track_2_frame_4_prediction.json",
+    "heatmap_path": "outputs\\vit_visualizations\\track_2_frame_4_attention_map.png",
+    "overlay_path": "outputs\\vit_visualizations\\track_2_frame_4_overlay.png"
+  }
+]

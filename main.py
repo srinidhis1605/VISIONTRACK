@@ -60,17 +60,65 @@ def main(argv: list[str] | None = None) -> int:
     if args.mode == "track":
         if args.video is None:
             parser.error("--video is required when --mode track is selected.")
-        raise NotImplementedError("Module 1 tracking pipeline is not implemented yet.")
+        from module1_tracking.video_pipeline import run_video_tracking
+
+        def _on_progress(done: int, total: int) -> None:
+            if done == total or done % 50 == 0:
+                print(f"[track] processed {done}/{total} frames", flush=True)
+
+        result = run_video_tracking(
+            video_path=args.video,
+            output_path=args.output,
+            benchmark_path=args.output.parent / "benchmark.txt",
+            progress_callback=_on_progress,
+        )
+        print(
+            f"Processed {result.processed_frames} frames in {result.elapsed_seconds:.2f}s "
+            f"({result.throughput_fps:.2f} FPS)"
+        )
+        print(f"Confirmed moving track IDs: {result.confirmed_track_ids}")
+        print(f"Suppressed stationary IDs: {result.suppressed_stationary_ids}")
+        print(f"Annotated video saved to: {result.output_video}")
+        print(f"Benchmark saved to: {result.benchmark_path}")
+        return 0
 
     if args.mode == "vit":
         if args.image is None:
             parser.error("--image is required when --mode vit is selected.")
-        raise NotImplementedError("Module 2 ViT attention rollout pipeline is not implemented yet.")
+        from module2_vit.visualize import run_vit_image_pipeline
+
+        out_dir = args.output_dir if args.output_dir is not None else Path("outputs/vit_visualizations")
+        vis_res, cls_out = run_vit_image_pipeline(image_path=args.image, output_dir=out_dir)
+        print(
+            f"ViT prediction: {vis_res.predicted_label} ({vis_res.confidence:.4f}) | "
+            f"tokens={cls_out.num_tokens}, layers={cls_out.num_layers}, grid={vis_res.grid_shape}"
+        )
+        print(f"Saved prediction: {vis_res.prediction_path}")
+        print(f"Saved heatmap:    {vis_res.heatmap_path}")
+        print(f"Saved overlay:    {vis_res.overlay_path}")
+        return 0
 
     if args.mode == "integrate":
         if args.video is None:
             parser.error("--video is required when --mode integrate is selected.")
-        raise NotImplementedError("Integration pipeline is not implemented yet.")
+        from integration.crop_to_vit import run_integrated_pipeline
+
+        out_dir = args.output_dir if args.output_dir is not None else Path("outputs")
+        track_res, crop_results = run_integrated_pipeline(
+            video_path=args.video,
+            output_dir=out_dir,
+        )
+        print(
+            f"Processed {track_res.processed_frames} frames in {track_res.elapsed_seconds:.2f}s "
+            f"({track_res.throughput_fps:.2f} FPS)"
+        )
+        print(f"Confirmed moving track IDs: {track_res.confirmed_track_ids}")
+        for cr in crop_results:
+            print(
+                f"Crop track_{cr.track_id}_frame_{cr.frame_index} ({cr.crop_size_wh[0]}x{cr.crop_size_wh[1]}) "
+                f"-> ViT: {cr.vit_label} ({cr.vit_confidence:.4f}) | overlay: {cr.overlay_path}"
+            )
+        return 0
 
     return 0
 

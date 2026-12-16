@@ -1,0 +1,53 @@
+{
+  "model_id": "google/vit-base-patch16-224",
+  "predicted_id": 670,
+  "predicted_label": "motor scooter, scooter",
+  "confidence": 0.659254,
+  "top_k": [
+    {
+      "class_id": 670,
+      "label": "motor scooter, scooter",
+      "score": 0.659254
+    },
+    {
+      "class_id": 665,
+      "label": "moped",
+      "score": 0.338897
+    },
+    {
+      "class_id": 518,
+      "label": "crash helmet",
+      "score": 0.000584
+    },
+    {
+      "class_id": 535,
+      "label": "disk brake, disc brake",
+      "score": 0.000142
+    },
+    {
+      "class_id": 870,
+      "label": "tricycle, trike, velocipede",
+      "score": 0.000106
+    }
+  ],
+  "num_layers": 12,
+  "num_heads": 12,
+  "num_tokens": 197,
+  "attention_tensor_shape": [
+    1,
+    12,
+    197,
+    197
+  ],
+  "patch_grid_shape": [
+    14,
+    14
+  ],
+  "original_image_wh": [
+    960,
+    432
+  ],
+  "overlay_alpha": 0.45,
+  "note": "Attention rollout visualizes CLS-to-patch attention flow inside the ViT classifier; it is not causal proof of feature importance or YOLO detector localization.",
+  "input_image": "data\\sample_image.jpg"
+}
