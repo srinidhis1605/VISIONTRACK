@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import platform
+import subprocess
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -273,6 +274,39 @@ def run_video_tracking(
 
     elapsed = time.perf_counter() - start_time
     throughput_fps = processed_frames / elapsed if elapsed > 0 else 0.0
+
+    # Ensure output MP4 uses H.264 (avc1) for native Windows/browser playback when ffmpeg is available.
+    try:
+        import imageio_ffmpeg
+
+        ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+        tmp_h264 = output_path.with_name(f"{output_path.stem}_h264{output_path.suffix}")
+        subprocess.run(
+            [
+                ffmpeg_exe,
+                "-y",
+                "-i",
+                str(output_path),
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-profile:v",
+                "main",
+                "-level",
+                "3.1",
+                "-crf",
+                "20",
+                "-movflags",
+                "+faststart",
+                str(tmp_h264),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        tmp_h264.replace(output_path)
+    except Exception:
+        pass
 
     all_tracks = list(tracker.deleted_tracks) + list(tracker.tracks)
     track_summaries, suppressed_ids = _summarize_tracks(all_tracks, confirmed_ids)
