@@ -5,8 +5,8 @@ Source dimensions/FPS: 1280x720 @ 10.000 FPS (reported total frames: 668)
 Output video: outputs\tracked_video.mp4 (1280x720 @ 10.0 FPS)
 Detector: yolo26n.pt (conf=0.18, imgsz=960, full_frame+2x2_tiling=True)
 Processed frames: 668
-Elapsed wall-clock time: 758.34 s
-Measured throughput: 0.881 FPS
+Elapsed wall-clock time: 851.43 s
+Measured throughput: 0.785 FPS
 Timing scope: includes video frame decode, full-frame + 2x2 overlapping tile YOLO26n predict() calls, cross-tile NMS, custom Kalman/Hungarian tracking + moving-only filtering, annotation drawing, and OpenCV mp4v encoding (post-loop H.264 transcode excluded). 1 dummy frame warm-up performed prior to timer start.
 Confirmed moving track IDs (14): [2, 5, 12, 20, 21, 23, 32, 34, 39, 42, 43, 46, 50, 54]
 Suppressed stationary candidate IDs (7): [4, 6, 17, 24, 25, 26, 35]
