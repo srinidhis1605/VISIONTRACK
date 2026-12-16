@@ -325,8 +325,8 @@ def run_video_tracking(
         (
             "Timing scope: includes video frame decode, full-frame + 2x2 overlapping tile "
             "YOLO26n predict() calls, cross-tile NMS, custom Kalman/Hungarian tracking + "
-            "moving-only filtering, annotation drawing, and MP4 encoding. "
-            "1 dummy frame warm-up performed prior to timer start."
+            "moving-only filtering, annotation drawing, and OpenCV mp4v encoding "
+            "(post-loop H.264 transcode excluded). 1 dummy frame warm-up performed prior to timer start."
         ),
         f"Confirmed moving track IDs ({len(confirmed_ids)}): {sorted(confirmed_ids)}",
         f"Suppressed stationary candidate IDs ({len(suppressed_ids)}): {suppressed_ids}",

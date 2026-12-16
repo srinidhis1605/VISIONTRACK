@@ -1,6 +1,6 @@
 # Tested compatible package versions for VisionTrack (Python 3.13.5, Windows 10 x64, CPU)
-# Install PyTorch for your OS/accelerator first from https://pytorch.org/get-started/locally/
-# Example (CPU): pip install torch==2.15.0+cpu torchvision==0.29.2+cpu --index-url https://download.pytorch.org/whl/cpu
+# PyTorch CPU wheel index (for GPU/CUDA builds, install torch/torchvision from https://pytorch.org/get-started/locally/ first)
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0+cpu
 torchvision==0.29.2+cpu
 ultralytics==8.4.240
@@ -10,5 +10,6 @@ numpy==2.5.4
 scipy==1.18.1
 pillow==13.0.0
 matplotlib==3.11.2
+psutil==7.2.2
 pytest==9.2.0
 imageio-ffmpeg==0.8.2
